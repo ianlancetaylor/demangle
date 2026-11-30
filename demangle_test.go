@@ -420,6 +420,14 @@ var demanglerTests = []struct {
 		"a",
 	},
 	{
+		"_ZSt12__get_helperILm1ESt14default_deleteINSt6thread6_StateEEIEERT0_RSt11_Tuple_implIXT_EIS4_DpT1_EE",
+		"std::default_delete<std::thread::_State>& std::__get_helper<1ul, std::default_delete<std::thread::_State> >(std::_Tuple_impl<1ul, std::default_delete<std::thread::_State> >&)",
+		"std::__get_helper<1ul, std::default_delete<std::thread::_State> >",
+		"std::default_delete& std::__get_helper(std::_Tuple_impl&)",
+		"std::default_delete<std::thread::_State>& std::__get_helper<1ul, std::default_delete<std::thread::_State> >(std::_Tuple_impl<1ul, std::default_delete<std::thread::_State> >&)",
+    "std::__get_helper",
+  },
+  {
 		"_ZN2v84base17PrintCheckOperandIiEENSt4__Cr9enable_ifIXaaaantsr3std11is_functionINS2_14remove_pointerIT_E4typeEEE5valuentsr3std7is_enumIS5_EE5valuesr19has_output_operatorIS5_NS0_18CheckMessageStreamEEE5valueENS2_12basic_stringIcNS2_11char_traitsIcEENS2_9allocatorIcEEEEE4typeES5_",
 		"std::__Cr::enable_if<((!std::is_function<std::__Cr::remove_pointer<int>::type>::value)&&(!std::is_enum<int>::value))&&has_output_operator<int, v8::base::CheckMessageStream>::value, std::__Cr::basic_string<char, std::__Cr::char_traits<char>, std::__Cr::allocator<char> > >::type v8::base::PrintCheckOperand<int>(int)",
 		"v8::base::PrintCheckOperand<int>",
