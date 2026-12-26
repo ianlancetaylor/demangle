@@ -699,3 +699,14 @@ func TestOptionsSlice(t *testing.T) {
 		}
 	}
 }
+
+func TestDefaultMaxLength(t *testing.T) {
+	const input = "_Z1fI1AIiE1BIS1_S1_E1CIS3_S3_E1DIS5_S5_E1EIS7_S7_E1FIS9_S9_E1GISB_SB_E1HISD_SD_E1IISF_SF_E1JISH_SH_E1KISJ_SJ_E1LISL_SL_E1MISN_SN_E1NISP_SP_E1OISR_SR_E1PIST_ST_E1QISV_SV_E1RISX_SX_E1SISZ_SZ_E1TIS11_S11_E1UIS13_S13_E1VIS15_S15_E1WIS17_S17_E1XIS19_S19_E1YIS1B_S1B_E1zIS1D_S1D_E1zIS1F_S1F_EE"
+	got, err := ToString(input)
+	if err != nil {
+		t.Fatalf("ToString(%q) failed: %v", input, err)
+	}
+	if len(got) > defaultMax {
+		t.Errorf("ToString(%q) returned string of length %d, should have been capped at %d", input, len(got), defaultMax)
+	}
+}

@@ -41,7 +41,7 @@ func ASTToString(a AST, options ...Option) string {
 	tparams := true
 	enclosingParams := true
 	llvmStyle := false
-	max := 0
+	max := defaultMax
 	for _, o := range options {
 		switch {
 		case o == NoTemplateParams:

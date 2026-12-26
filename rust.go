@@ -39,7 +39,11 @@ func rustToString(name string, options []Option) (ret string, err error) {
 	}
 
 	name = name[2:]
-	rst := &rustState{orig: name, str: name}
+	rst := &rustState{
+		orig: name,
+		str:  name,
+		max:  defaultMax,
+	}
 
 	for _, o := range options {
 		if o == NoTemplateParams {
@@ -1017,7 +1021,7 @@ func (rst *rustState) decimalNumber() int {
 // oldRustToString demangles a Rust symbol using the old demangling.
 // The second result reports whether this is a valid Rust mangled name.
 func oldRustToString(name string, options []Option) (string, bool) {
-	max := 0
+	max := defaultMax
 	for _, o := range options {
 		if isMaxLength(o) {
 			max = maxLength(o)

@@ -75,6 +75,8 @@ const maxLengthMask = 0x1f << maxLengthShift
 // so a value of 1 limits the returned string to 2 characters, and
 // a value of 16 limits the returned string to 65,536 characters.
 // The value must be between 1 and 30.
+// The default value if MaxLength is not used is 20
+// (a one megabyte output string).
 func MaxLength(pow int) Option {
 	if pow <= 0 || pow > 30 {
 		panic("demangle: invalid MaxLength value")
@@ -91,6 +93,11 @@ func isMaxLength(opt Option) bool {
 func maxLength(opt Option) int {
 	return 1 << ((opt & maxLengthMask) >> maxLengthShift)
 }
+
+// defaultMax is the default maximum length of a demangled string.
+// Using nested substitutions it is possible to construct small strings
+// that produce exponential blowup in output size.
+const defaultMax = 1 << 20
 
 // Filter demangles a C++ or Rust symbol name,
 // returning the human-readable C++ or Rust name.
